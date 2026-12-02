@@ -15,6 +15,7 @@ public class Dice_Box_Controller : MonoBehaviour
     void Start()
     {
         button.enabled = false;
+        roll();
     }
 
     // Update is called once per frame

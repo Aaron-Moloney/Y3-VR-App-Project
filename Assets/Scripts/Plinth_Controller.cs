@@ -7,11 +7,11 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class Plinth_Controller : MonoBehaviour
 {
     GameObject soldier;
-    GameObject tempSoldier;
+    //GameObject tempSoldier;
     GameObject enemySoldier;
     XRGrabInteractable xrgb;
     Player_Soldier_Controller soldierController;
-    Player_Soldier_Controller tempSoldierController;
+    //Player_Soldier_Controller tempSoldierController;
     public TextMeshProUGUI screen;
     int soldierLayerMask = 1 << 13;
     int wallLayerMask = 1 << 11;
@@ -47,12 +47,14 @@ public class Plinth_Controller : MonoBehaviour
         Debug.Log("Plinth tests");
     }
 
+    //Sets the currently selected soldier here
     public void setSoldier(GameObject soldier)
     {
         this.soldier = soldier;
         this.xrgb = soldier.GetComponent<XRGrabInteractable>();
         this.soldierController = soldier.GetComponent<Player_Soldier_Controller>();
     }
+    //Sets the currently selected enemy here
     public void setEnemy(GameObject enemy)
     {
         this.enemySoldier = enemy;
@@ -72,7 +74,9 @@ public class Plinth_Controller : MonoBehaviour
         screen.SetText("Select a model or choose an action.");
         diceBoxController.disallowRolling();
     }
-
+    //Stop moving,
+    //Check if we've selected an enemy then check for line of sight and if the target lives,
+    //Look at the target and set canShoot to true and play audio.
     public void startShoot()
     {
         xrgb.trackPosition = false;

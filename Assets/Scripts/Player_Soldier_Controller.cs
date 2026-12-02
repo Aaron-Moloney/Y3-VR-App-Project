@@ -11,13 +11,13 @@ public class Player_Soldier_Controller : MonoBehaviour
     bool isWalking = false;
     Vector3 startWalkLoc;
     Vector3 progressWalkLoc;
-    Vector3 endWalkLoc;
+    //Vector3 endWalkLoc;
     public float baseSize;
-    Vector3 checkBoxSize;
+    //Vector3 checkBoxSize;
     public float mv = 1f;
     GameObject blueScreen;
     TextMeshProUGUI tmp;
-    XRGrabInteractable xrgb;
+    //XRGrabInteractable xrgb;
     GameObject plinth;
     Plinth_Controller plinthController;
     public bool isSelected = false;
@@ -25,7 +25,7 @@ public class Player_Soldier_Controller : MonoBehaviour
     //bool hasMoved = false;
     public bool allowShooting = false;
     //bool hasShot = false;
-    float capsuleRadius;
+    //float capsuleRadius;
     LineRenderer lineRenderer;
     float walkHeight = 0.575f;
     Vector3 lineRendererPos;
@@ -33,13 +33,16 @@ public class Player_Soldier_Controller : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        //Originally tried using box or capsule casts but too much time was being spent to make it work so a linecast was used instead
         //Checkbox is defined by the capsule colliders radius
-        capsuleRadius = GetComponent<CapsuleCollider>().radius;
-        baseSize = transform.localScale.x;
-        checkBoxSize = new Vector3(baseSize/capsuleRadius, baseSize / capsuleRadius, baseSize / capsuleRadius);
-        blueScreen = GameObject.FindGameObjectWithTag("Blue_Screen");
-        Debug.Log(blueScreen.name);
-        tmp = blueScreen.GetComponent<TextMeshProUGUI>();
+        //capsuleRadius = GetComponent<CapsuleCollider>().radius;
+        //baseSize = transform.localScale.x;
+        //checkBoxSize = new Vector3(baseSize/capsuleRadius, baseSize / capsuleRadius, baseSize / capsuleRadius);
+
+        //Leftover from testing screens
+        //blueScreen = GameObject.FindGameObjectWithTag("Blue_Screen");
+        //Debug.Log(blueScreen.name);
+        //tmp = blueScreen.GetComponent<TextMeshProUGUI>();
         controller = GetComponent<Player_Soldier_Controller>();
         plinth = GameObject.FindGameObjectWithTag("Plinth");
         if (plinth != null) plinthController = plinth.GetComponent<Plinth_Controller>();
@@ -60,12 +63,17 @@ public class Player_Soldier_Controller : MonoBehaviour
     }
     void FixedUpdate()
     {
+        //If we end up below the board, teleport above it
         if (transform.position.y < 0.5) transform.position = new Vector3(transform.position.x, 1.25f, transform.position.z);
+        // If we allow walking for this model from the Plinth,
+        //Look in the direction that we are moving
+        //Draw a line from our start position to our current position, line is placed slightly above the board
         if (isWalking)
         {
             progressWalkLoc = startWalkLoc;
             progressWalkLoc.y = transform.position.y;
             transform.rotation = Quaternion.LookRotation(transform.position - progressWalkLoc);
+
             lineRenderer.enabled = true;
             lineRendererPos = transform.position;
             lineRendererPos.y = walkHeight;
@@ -91,13 +99,17 @@ public class Player_Soldier_Controller : MonoBehaviour
             startWalkLoc.y = walkHeight;
         }
     }
+    //Don't do anything if we haven't set allowMoving to true from the Plinth,
+    //Set lineRendererPos to the X Z coordinates where the model was, set the Y to slightly above the board.
+    //Then linecast from the start position to the lineRendererPos
+    //lineRendererPos is set in FixedUpdate()
     public void stopWalk()
     {
         if (allowMoving)
         {
             isWalking = false;
-            endWalkLoc = transform.position;
-            endWalkLoc.y = startWalkLoc.y;
+            //endWalkLoc = transform.position;
+            //endWalkLoc.y = startWalkLoc.y;
             if (Physics.Linecast(startWalkLoc, lineRendererPos, layermask))
             {
                 Debug.Log("Invalid movement.");
@@ -120,12 +132,14 @@ public class Player_Soldier_Controller : MonoBehaviour
         }
     }
 
-    public void updateText()
-    {
-        blueScreen.GetComponent<Blue_Screen_Controller>().updateText(mv.ToString());
-    }
+    //public void updateText()
+    //{
+    //    blueScreen.GetComponent<Blue_Screen_Controller>().updateText(mv.ToString());
+    //}
+    //Passes a reference to itself to the plinth
     public void passToPlinth()
     {
         plinthController.setSoldier(this.gameObject);
     }
 }
+
